@@ -1,0 +1,66 @@
+<div class="dialog-header">
+  <img [src]="getPhotoUrl(employee.employee_photo)" [alt]="employee.first_name" class="avatar" />
+  <div class="header-info">
+    <h2>{{ employee.first_name }} {{ employee.last_name }}</h2>
+    <mat-chip highlighted color="primary">{{ employee.department }}</mat-chip>
+  </div>
+  <button mat-icon-button class="close-btn" (click)="close()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content class="dialog-body">
+  <div class="info-grid">
+    <div class="info-item">
+      <mat-icon>work</mat-icon>
+      <div>
+        <span class="label">Designation</span>
+        <span class="value">{{ employee.designation }}</span>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <mat-icon>email</mat-icon>
+      <div>
+        <span class="label">Email</span>
+        <span class="value">{{ employee.email }}</span>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <mat-icon>wc</mat-icon>
+      <div>
+        <span class="label">Gender</span>
+        <span class="value">{{ employee.gender }}</span>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <mat-icon>attach_money</mat-icon>
+      <div>
+        <span class="label">Salary</span>
+        <span class="value salary">{{ employee.salary | salaryFormat }}</span>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <mat-icon>calendar_today</mat-icon>
+      <div>
+        <span class="label">Date of Joining</span>
+        <span class="value">{{ formatDate(employee.date_of_joining) }}</span>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <mat-icon>badge</mat-icon>
+      <div>
+        <span class="label">Employee ID</span>
+        <span class="value id-text">{{ employee._id }}</span>
+      </div>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" (click)="close()">Close</button>
+</mat-dialog-actions>

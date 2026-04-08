@@ -1,0 +1,116 @@
+<!-- Navbar -->
+<mat-toolbar color="primary" class="navbar">
+  <mat-icon class="nav-logo">business_center</mat-icon>
+  <span class="nav-title">EmpTrack</span>
+  <span class="spacer"></span>
+  <span class="nav-user">
+    <mat-icon>account_circle</mat-icon>
+    {{ authService.currentUser?.username }}
+  </span>
+  <a mat-button routerLink="/employees/search" matTooltip="Search Employees">
+    <mat-icon>search</mat-icon> Search
+  </a>
+  <a mat-button routerLink="/employees/add" matTooltip="Add Employee">
+    <mat-icon>person_add</mat-icon> Add Employee
+  </a>
+  <button mat-button (click)="logout()" matTooltip="Logout">
+    <mat-icon>logout</mat-icon> Logout
+  </button>
+</mat-toolbar>
+
+<!-- Main Content -->
+<div class="page-container">
+  <div class="page-header">
+    <h1>Employee Directory</h1>
+    <p>{{ dataSource.data.length }} employees total</p>
+  </div>
+
+  @if (loading) {
+    <div class="spinner-wrap">
+      <mat-spinner diameter="56"></mat-spinner>
+      <p>Loading employees...</p>
+    </div>
+  } @else {
+    <mat-card class="table-card">
+      <mat-card-content>
+        <div class="table-wrap">
+          <table mat-table [dataSource]="dataSource" matSort class="employee-table">
+
+            <!-- Photo -->
+            <ng-container matColumnDef="photo">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let emp">
+                <img [src]="getPhotoUrl(emp.employee_photo)" [alt]="emp.first_name" class="avatar" />
+              </td>
+            </ng-container>
+
+            <!-- Name -->
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+              <td mat-cell *matCellDef="let emp">
+                <div class="name-cell">
+                  <strong>{{ emp.first_name }} {{ emp.last_name }}</strong>
+                </div>
+              </td>
+            </ng-container>
+
+            <!-- Email -->
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+              <td mat-cell *matCellDef="let emp">{{ emp.email }}</td>
+            </ng-container>
+
+            <!-- Department -->
+            <ng-container matColumnDef="department">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th>
+              <td mat-cell *matCellDef="let emp">
+                <mat-chip highlighted color="primary">{{ emp.department }}</mat-chip>
+              </td>
+            </ng-container>
+
+            <!-- Designation -->
+            <ng-container matColumnDef="designation">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Designation</th>
+              <td mat-cell *matCellDef="let emp">{{ emp.designation }}</td>
+            </ng-container>
+
+            <!-- Salary -->
+            <ng-container matColumnDef="salary">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Salary</th>
+              <td mat-cell *matCellDef="let emp">
+                <span class="salary">{{ emp.salary | salaryFormat }}</span>
+              </td>
+            </ng-container>
+
+            <!-- Actions -->
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let emp">
+                <button mat-icon-button color="accent" (click)="viewEmployee(emp)" matTooltip="View Details">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+                <button mat-icon-button color="primary" (click)="editEmployee(emp)" matTooltip="Edit">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteEmployee(emp)" matTooltip="Delete">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+
+            <tr class="mat-row" *matNoDataRow>
+              <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+                No employees found.
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <mat-paginator [pageSizeOptions]="[5, 10, 25]" pageSize="10" showFirstLastButtons></mat-paginator>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

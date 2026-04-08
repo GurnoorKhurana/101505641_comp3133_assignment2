@@ -1,0 +1,161 @@
+<!-- Navbar -->
+<mat-toolbar color="primary" class="navbar">
+  <mat-icon>business_center</mat-icon>
+  <span class="nav-title">EmpTrack</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/employees"><mat-icon>arrow_back</mat-icon> Back to List</a>
+  <button mat-button (click)="logout()"><mat-icon>logout</mat-icon> Logout</button>
+</mat-toolbar>
+
+<div class="page-container">
+  <div class="page-header">
+    <h1><mat-icon>person_add</mat-icon> Add New Employee</h1>
+    <p>Fill in the details below to add a new employee</p>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Photo Upload -->
+        <div class="photo-section">
+          <div class="photo-preview">
+            @if (photoPreview) {
+              <img [src]="photoPreview" alt="Preview" class="preview-img" />
+              <button mat-mini-fab color="warn" type="button" class="remove-photo" (click)="removePhoto()">
+                <mat-icon>close</mat-icon>
+              </button>
+            } @else {
+              <mat-icon class="photo-placeholder-icon">add_a_photo</mat-icon>
+              <span class="photo-placeholder-text">Upload Photo</span>
+            }
+          </div>
+          <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)" style="display:none" />
+          <button mat-stroked-button type="button" (click)="fileInput.click()">
+            <mat-icon>upload</mat-icon> Choose Photo
+          </button>
+        </div>
+
+        <mat-divider class="section-divider"></mat-divider>
+
+        <!-- Name Row -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>First Name</mat-label>
+            <mat-icon matPrefix>person</mat-icon>
+            <input matInput formControlName="first_name" placeholder="First name" />
+            @if (form.get('first_name')?.hasError('required') && form.get('first_name')?.touched) {
+              <mat-error>First name is required</mat-error>
+            }
+            @if (form.get('first_name')?.hasError('minlength') && form.get('first_name')?.touched) {
+              <mat-error>Minimum 2 characters</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Last Name</mat-label>
+            <mat-icon matPrefix>person</mat-icon>
+            <input matInput formControlName="last_name" placeholder="Last name" />
+            @if (form.get('last_name')?.hasError('required') && form.get('last_name')?.touched) {
+              <mat-error>Last name is required</mat-error>
+            }
+            @if (form.get('last_name')?.hasError('minlength') && form.get('last_name')?.touched) {
+              <mat-error>Minimum 2 characters</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- Email & Gender -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Email</mat-label>
+            <mat-icon matPrefix>email</mat-icon>
+            <input matInput formControlName="email" type="email" placeholder="Email address" />
+            @if (form.get('email')?.hasError('required') && form.get('email')?.touched) {
+              <mat-error>Email is required</mat-error>
+            }
+            @if (form.get('email')?.hasError('email') && form.get('email')?.touched) {
+              <mat-error>Enter a valid email</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Gender</mat-label>
+            <mat-icon matPrefix>wc</mat-icon>
+            <mat-select formControlName="gender">
+              @for (g of genders; track g) {
+                <mat-option [value]="g">{{ g }}</mat-option>
+              }
+            </mat-select>
+            @if (form.get('gender')?.hasError('required') && form.get('gender')?.touched) {
+              <mat-error>Gender is required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- Designation & Department -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Designation</mat-label>
+            <mat-icon matPrefix>work</mat-icon>
+            <input matInput formControlName="designation" placeholder="Job title" />
+            @if (form.get('designation')?.hasError('required') && form.get('designation')?.touched) {
+              <mat-error>Designation is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Department</mat-label>
+            <mat-icon matPrefix>business</mat-icon>
+            <mat-select formControlName="department">
+              @for (d of departments; track d) {
+                <mat-option [value]="d">{{ d }}</mat-option>
+              }
+            </mat-select>
+            @if (form.get('department')?.hasError('required') && form.get('department')?.touched) {
+              <mat-error>Department is required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- Salary & Date -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Salary (CAD)</mat-label>
+            <mat-icon matPrefix>attach_money</mat-icon>
+            <input matInput formControlName="salary" type="number" placeholder="e.g. 55000" />
+            @if (form.get('salary')?.hasError('required') && form.get('salary')?.touched) {
+              <mat-error>Salary is required</mat-error>
+            }
+            @if (form.get('salary')?.hasError('min') && form.get('salary')?.touched) {
+              <mat-error>Salary must be at least $1,000</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Date of Joining</mat-label>
+            <mat-icon matPrefix>calendar_today</mat-icon>
+            <input matInput [matDatepicker]="picker" formControlName="date_of_joining" placeholder="Select date" />
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            @if (form.get('date_of_joining')?.hasError('required') && form.get('date_of_joining')?.touched) {
+              <mat-error>Date of joining is required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <a mat-stroked-button routerLink="/employees">Cancel</a>
+          <button mat-raised-button color="primary" type="submit" [disabled]="loading">
+            @if (loading) {
+              <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+            } @else {
+              <ng-container><mat-icon>save</mat-icon> Save Employee</ng-container>
+            }
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

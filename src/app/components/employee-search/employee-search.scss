@@ -1,0 +1,72 @@
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  .nav-title { font-size: 20px; font-weight: 700; margin-left: 8px; }
+  .spacer { flex: 1; }
+}
+
+.page-container { max-width: 1200px; margin: 32px auto; padding: 0 24px; }
+
+.page-header {
+  margin-bottom: 24px;
+  h1 { display: flex; align-items: center; gap: 8px; font-size: 26px; font-weight: 700; color: #1a237e; margin: 0; }
+  p { color: #666; margin: 4px 0 0; }
+}
+
+.search-card {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08) !important;
+  margin-bottom: 24px;
+}
+
+.search-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.search-field { flex: 1; min-width: 200px; }
+
+.search-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+  align-items: center;
+}
+
+.results-header {
+  h2 { font-size: 18px; color: #555; margin: 0 0 16px; font-weight: 500; }
+}
+
+.table-card {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08) !important;
+  overflow: hidden;
+}
+
+.table-wrap { overflow-x: auto; }
+
+.employee-table {
+  width: 100%;
+  th { background: #f5f5f5; font-weight: 600; color: #333; }
+  .table-row:hover { background: #f8f9ff; }
+}
+
+.avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%; object-fit: cover;
+  border: 2px solid #e8eaf6;
+}
+
+.emp-name { color: #1a237e; }
+.salary { font-weight: 600; color: #2e7d32; }
+
+.no-results {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 12px;
+  padding: 64px;
+  color: #999;
+  mat-icon { font-size: 56px; width: 56px; height: 56px; }
+  p { font-size: 16px; margin: 0; }
+}
